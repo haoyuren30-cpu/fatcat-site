@@ -1,0 +1,36 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
+const canvas = document.querySelector("#c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 200);
+camera.position.set(0, 1.2, 3);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.0));
+const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+dir.position.set(3, 5, 2);
+scene.add(dir);
+
+let cat = null;
+
+// ——关键：根据模型包围盒自动设置相机距离 & 居中——
+function frameObject(object3D, fitOffset = 1.25) {
+  const box = new THREE.Box3().setFromObject(object3D);
+
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+
+  // 把模型“移到世界中心”
+  object3D.position.sub(center);
+
+  // 计算相机应在多远的位置才能完整看到模型
+  const maxSize = Math.max(size.x, size.y, size.z);
+  const fov = THREE.MathUtils.degToRad(camera.fov);
+  const cameraZ = Math.abs((maxSize / 2) / Math.tan(fov / 2)) * fitOffs*
+

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>大肥橘猫</title>
+  <style>
+    html,body{
+      margin:0;
+      height:100%;
+      background:black;
+      overflow:hidden;
+    }
+    canvas{
+      display:block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
+
+function animate(){
+  requestAnimationFrame(animate);
+  if(cat){
+    const t = Date.now()*0.001;
+    cat.rotation.y = Math.sin(t*0.4)*0.4;
+    cat.position.y = Math.sin(t*2)*0.05;
+  }
+  renderer.render(scene,camera);
+}
+animate();
